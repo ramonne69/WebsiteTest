@@ -40,8 +40,19 @@
     }
     .brand { display: flex; align-items: center; gap: 11px; font-size: .84rem; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; }
     .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(164,243,207,.5); border-radius: 50%; color: var(--mint); font-size: 15px; }
+    .topbar-actions { display: flex; align-items: center; gap: 24px; }
     .nav { display: flex; gap: 30px; color: var(--muted); font-size: .83rem; }
     .nav a:hover, .text-link:hover { color: var(--mint); }
+    .clock {
+      min-width: 76px;
+      color: var(--mint);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
     .hero {
       min-height: 620px;
       position: relative;
@@ -112,6 +123,8 @@
     footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 25px; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
     @media (max-width: 760px) {
       .shell { width: min(100% - 36px, 560px); }
+      .topbar { align-items: flex-start; }
+      .topbar-actions { align-items: flex-end; flex-direction: column; gap: 8px; }
       .nav { gap: 16px; font-size: .75rem; }
       .hero { grid-template-columns: 1fr; gap: 0; padding-block: 68px 42px; }
       .hero-art { min-height: 330px; margin-top: 10px; }
@@ -128,11 +141,14 @@
 <body>
   <header class="shell topbar">
     <a class="brand" href="#accueil" aria-label="Atlas des abysses, accueil"><span class="brand-mark" aria-hidden="true">✳</span> Atlas des abysses</a>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="#phenomene">Le phénomène</a>
-      <a href="#rencontres">Rencontres</a>
-      <a href="#citation">Le grand bleu</a>
-    </nav>
+    <div class="topbar-actions">
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#phenomene">Le phénomène</a>
+        <a href="#rencontres">Rencontres</a>
+        <a href="#citation">Le grand bleu</a>
+      </nav>
+      <time class="clock" id="clock" role="timer" aria-live="off"></time>
+    </div>
   </header>
 
   <main>
@@ -204,5 +220,21 @@
     <span>Atlas des abysses · Une exploration imaginaire</span>
     <span>La mer garde encore bien des secrets.</span>
   </footer>
+  <script>
+    const clock = document.getElementById("clock");
+
+    function updateClock() {
+      const now = new Date();
+      clock.textContent = now.toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      clock.dateTime = now.toISOString();
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
 </body>
 </html>
